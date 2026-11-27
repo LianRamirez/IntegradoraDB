@@ -10,11 +10,14 @@ import java.util.Optional;
 
 @Repository
 public interface CalificacionRepository extends JpaRepository<Calificacion, Long> {
-    List<Calificacion> findByEstudianteIdOrderByCuatrimestreCursadoAsc(Long idEstudiante);
+List<Calificacion> findByEstudianteIdOrderByCuatrimestreCursadoAsc(Long idEstudiante);
 
     Optional<Calificacion> findByEstudianteIdAndUnidadIdAndGrupoId(
             Long idEstudiante, Long idUnidad, Long idGrupo);
 
     long countByGrupoIdAndCuatrimestreCursadoAndEstudianteEstadoAndCalificacionIsNotNull(
             Long idGrupo, Integer cuatrimestreCursado, EstadoEstudiante estado);
+
+    boolean existsByEstudianteIdAndUnidadIdAndGrupoIdAndCalificacionIsNotNull(
+            Long idEstudiante, Long idUnidad, Long idGrupo);
 }
