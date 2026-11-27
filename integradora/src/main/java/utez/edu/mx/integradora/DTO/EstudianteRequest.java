@@ -3,6 +3,7 @@ package utez.edu.mx.integradora.DTO;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -13,8 +14,8 @@ import lombok.Setter;
 @NoArgsConstructor
 @AllArgsConstructor
 public class EstudianteRequest {
-    @Email(message = "El email no es válido")
-    @NotBlank(message = "El email es obligatorio")
+    @Email(message = "El email de contacto no es válido")
+    @NotBlank(message = "El email de contacto es obligatorio")
     private String email;
 
     @NotBlank(message = "La contraseña es obligatoria")
@@ -23,7 +24,7 @@ public class EstudianteRequest {
     @NotNull(message = "El id del grupo es obligatorio")
     private Long idGrupo;
 
-    @NotBlank(message = "La matrícula es obligatoria")
+    @NotBlank(message = "La matrícula o folio es obligatoria")
     private String matricula;
 
     @NotBlank(message = "El nombre es obligatorio")
@@ -33,4 +34,7 @@ public class EstudianteRequest {
     private String apellidoPaterno;
 
     private String apellidoMaterno;
+
+    @Size(max = 15, message = "El teléfono no puede pasar de 15 caracteres")
+    private String telefono;
 }

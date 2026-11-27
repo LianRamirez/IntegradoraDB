@@ -18,8 +18,9 @@ public class AvanceGrupoResponse {
     private String letra;
     private Integer cuatrimestreActual;
     private String estatus;
+    private boolean calificacionesCompletas;
     private long calificacionesCapturadas;
     private long calificacionesTotalesRequeridas;
-    private boolean listoParaAvanzar;
     private List<String> materiasDelPeriodo;
+    private List<FaltanteUnidadResponse> materiasUnidadesFaltantes;
 }
