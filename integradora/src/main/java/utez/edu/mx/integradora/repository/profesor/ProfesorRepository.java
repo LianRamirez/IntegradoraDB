@@ -7,4 +7,5 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface ProfesorRepository extends JpaRepository<Profesor, Long> {
     boolean existsByNumeroEmpleado(String numeroEmpleado);
+    boolean existsByUsuarioId(Long idUsuario);
 }

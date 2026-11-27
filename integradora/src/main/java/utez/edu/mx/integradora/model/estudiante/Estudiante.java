@@ -1,14 +1,14 @@
 package utez.edu.mx.integradora.model.estudiante;
 
-import utez.edu.mx.integradora.model.grupo.Grupo;
-import utez.edu.mx.integradora.model.usuario.Usuario;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
-import lombok.NoArgsConstructor;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
+import utez.edu.mx.integradora.model.grupo.Grupo;
+import utez.edu.mx.integradora.model.usuario.Usuario;
 
 @Entity
 @Table(name = "estudiantes")
@@ -50,6 +50,12 @@ public class Estudiante {
     @Column(length = 50)
     private String apellidoMaterno;
 
+    @Size(max = 15, message = "El telefono no puede pasar de 15 caracteres")
+    @Column(length = 15)
+    private String telefono;
+
+    @NotNull(message = "El estado es obligatorio")
     @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
     private EstadoEstudiante estado;
 }
