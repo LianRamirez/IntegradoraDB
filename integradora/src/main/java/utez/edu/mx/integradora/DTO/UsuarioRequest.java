@@ -17,7 +17,7 @@ public class UsuarioRequest {
     @NotBlank(message = "El email es obligatorio")
     private String email;
 
-    @NotBlank(message = "")
+    @NotBlank(message = "La contraseña es obligatoria")
     private String password;
 
     private Rol rol;

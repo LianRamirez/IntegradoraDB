@@ -31,6 +31,5 @@ public class ProfesorRequest {
     @NotBlank(message = "El apellido materno es obligatorio")
     private String apellidoMaterno;
     
-    @NotBlank(message = "El teléfono es obligatorio")
     private String telefono;
 }
