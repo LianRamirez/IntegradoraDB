@@ -311,7 +311,7 @@ public class AcademicoService {
         );
     }
 
-    // HU-ADM-02: Estudiantes (padrón escolar) 
+    // HU-ADM-02: Estudiantes 
     public Estudiante registrarEstudiante(EstudianteRequest req) {
         if (usuarioRepo.existsByEmail(req.getEmail())) {
             throw new GlobalException("El email de contacto ya existe");
